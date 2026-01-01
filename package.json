@@ -1,7 +1,7 @@
 {
-  "name": "smartapi-javascript",
-  "version": "1.0.28",
-  "description": "",
+  "name": "@backstacked/smartapi-typescript",
+  "version": "1.0.30",
+  "description": "TypeScript SDK for Angel One SmartAPI - A comprehensive trading and market data API client",
   "main": "./dist/lib/index.js",
   "types": "./dist/lib/index.d.ts",
   "scripts": {
@@ -11,7 +11,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/angelbroking-github/smartapi-javascript.git"
+    "url": "git+https://github.com/backstacked/smartapi-typescript.git"
   },
   "author": "",
   "license": "ISC",

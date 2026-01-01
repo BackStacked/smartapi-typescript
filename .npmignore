@@ -1,0 +1,47 @@
+# Source files (TypeScript will be compiled to dist/)
+lib/
+config/
+
+# Development files
+test/
+example/
+.vscode/
+.github/
+
+# Build artifacts
+*.log
+*.tsbuildinfo
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+.env.*
+
+# Git
+.git/
+.gitignore
+
+# Documentation (keep README.md)
+MIGRATION_SUMMARY.md
+TYPESCRIPT_GUIDE.md
+README_TS.md
+
+# Config
+tsconfig.json
+.eslintrc*
+.prettierrc*
+nyc.config.js
+.nycrc
+
+# CI/CD
+.travis.yml
+.circleci/
+
+# Misc
+coverage/
+node_modules/
