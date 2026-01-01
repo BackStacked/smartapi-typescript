@@ -1,245 +1,163 @@
-# SmartAPI Javascript Client SDK
+# SmartAPI TypeScript Migration
+
+This project has been migrated from JavaScript to TypeScript for improved type safety and developer experience.
 
 ## Installation
 
 ```bash
-npm i smartapi-javascript
+npm install
 ```
 
-## Getting started with API
+## Building the project
 
-```javascript
-let { SmartAPI, WebSocket,WebSocketV2 } = require('smartapi-javascript');
+To compile TypeScript to JavaScript:
 
-let smart_api = new SmartAPI({
-	api_key: 'smartapi_key', // PROVIDE YOUR API KEY HERE
-	// OPTIONAL : If user has valid access token and refresh token then it can be directly passed to the constructor.
-	// access_token: "YOUR_ACCESS_TOKEN",
-	// refresh_token: "YOUR_REFRESH_TOKEN"
+```bash
+npm run build
+```
+
+This will compile all TypeScript files from `lib/` and `config/` directories into the `dist/` folder.
+
+## Usage
+
+### Getting started with API
+
+```typescript
+import { SmartAPI, WebSocket, WebSocketV2 } from "smartapi-javascript";
+
+const smart_api = new SmartAPI({
+  api_key: "smartapi_key", // PROVIDE YOUR API KEY HERE
+  // OPTIONAL : If user has valid access token and refresh token then it can be directly passed to the constructor.
+  // access_token: "YOUR_ACCESS_TOKEN",
+  // refresh_token: "YOUR_REFRESH_TOKEN"
 });
 
 // If user does not have valid access token and refresh token then use generateSession method
 smart_api
-	.generateSession('CLIENT_CODE', 'PASSWORD', 'TOTP')
-	.then((data) => {
-		return smart_api.getProfile();
-
-		// User Methods
-		// return smart_api.getProfile()
-
-		// return smart_api.logout()
-
-		// return smart_api.getRMS();
-
-		// Order Methods
-		// return smart_api.placeOrder({
-		//     "variety": "NORMAL",
-		//     "tradingsymbol": "SBIN-EQ",
-		//     "symboltoken": "3045",
-		//     "transactiontype": "BUY",
-		//     "exchange": "NSE",
-		//     "ordertype": "LIMIT",
-		//     "producttype": "INTRADAY",
-		//     "duration": "DAY",
-		//     "price": "19500",
-		//     "squareoff": "0",
-		//     "stoploss": "0",
-		//     "quantity": "1"
-		// })
-
-		// return smart_api.modifyOrder({
-		//     "orderid": "201130000006424",
-		//     "variety": "NORMAL",
-		//     "tradingsymbol": "SBIN-EQ",
-		//     "symboltoken": "3045",
-		//     "transactiontype": "BUY",
-		//     "exchange": "NSE",
-		//     "ordertype": "LIMIT",
-		//     "producttype": "INTRADAY",
-		//     "duration": "DAY",
-		//     "price": "19500",
-		//     "squareoff": "0",
-		//     "stoploss": "0",
-		//     "quantity": "1"
-		// });
-
-		// return smart_api.cancelOrder({
-		//     "variety": "NORMAL",
-		//     "orderid": "201130000006424"
-		// });
-
-		// return smart_api.getOrderBook();
-
-		// return smart_api.getTradeBook();
-
-		// Portfolio Methods
-		// return smart_api.getHolding();
-
-		// return smart_api.getPosition();
-
-		// return smart_api.convertPosition({
-		//     "exchange": "NSE",
-		//     "oldproducttype": "DELIVERY",
-		//     "newproducttype": "MARGIN",
-		//     "tradingsymbol": "SBIN-EQ",
-		//     "transactiontype": "BUY",
-		//     "quantity": 1,
-		//     "type": "DAY"
-		// });
-
-		// GTT Methods
-		// return smart_api.createRule({
-		//    "tradingsymbol" : "SBIN-EQ",
-		//    "symboltoken" : "3045",
-		//    "exchange" : "NSE",
-		//    "producttype" : "MARGIN",
-		//    "transactiontype" : "BUY",
-		//    "price" : 100000,
-		//    "qty" : 10,
-		//    "disclosedqty": 10,
-		//    "triggerprice" : 200000,
-		//    "timeperiod" : 365
-		// })
-		// return smart_api.modifyRule({
-		//             "id" : 1000014,
-		//             "symboltoken" : "3045",
-		//             "exchange" : "NSE",
-		//             "qty" : 10
-
-		// })
-		// return smart_api.cancelRule({
-		//      "id" : 1000014,
-		//      "symboltoken" : "3045",
-		//      "exchange" : "NSE"
-		// })
-		// return smart_api.ruleDetails({
-		//     "id" : 25
-		// })
-		// return smart_api.ruleList({
-		//      "status" : ["NEW","CANCELLED"],
-		//      "page" : 1,
-		//      "count" : 10
-		// })
-
-		// Historical Methods
-		// return smart_api.getCandleData({
-		//     "exchange": "NSE",
-		//     "symboltoken": "3045",
-		//     "interval": "ONE_MINUTE",
-		//     "fromdate": "2021-02-10 09:00",
-		//     "todate": "2021-02-10 09:20"
-		// })
-	})
-	.then((data) => {
-		// Profile details
-	})
-	.catch((ex) => {
-		//Log error
-	});
+  .generateSession("CLIENT_CODE", "PASSWORD", "TOTP")
+  .then((data) => {
+    return smart_api.getProfile();
+  })
+  .then((data) => {
+    console.log("Profile:", data);
+  })
+  .catch((ex) => {
+    console.error("Error:", ex);
+  });
 
 // TO HANDLE SESSION EXPIRY, USERS CAN PROVIDE A CUSTOM FUNCTION AS PARAMETER TO setSessionExpiryHook METHOD
-smart_api.setSessionExpiryHook(customSessionHook);
-
-function customSessionHook() {
-	console.log('User loggedout');
-
-	// NEW AUTHENTICATION CAN TAKE PLACE HERE
-}
+smart_api.setSessionExpiryHook(() => {
+  console.log("User loggedout");
+  // NEW AUTHENTICATION CAN TAKE PLACE HERE
+});
 ```
 
-## Getting started with SmartAPI Websocket's
+### Getting started with SmartAPI WebSockets
 
-```javascript
-########################### Socket Sample Code Starts Here ###########################
+```typescript
 // Old websocket
+import { WebSocket } from "smartapi-javascript";
 
-let web_socket = new WebSocket({
-    client_code: "CLIENT_CODE",
-    feed_token: "FEED_TOKEN"
+const web_socket = new WebSocket({
+  client_code: "CLIENT_CODE",
+  feed_token: "FEED_TOKEN",
 });
 
-web_socket.connect()
-    .then(() => {
-        web_socket.runScript("SCRIPT", "TASK") // SCRIPT: nse_cm|2885, mcx_fo|222900  TASK: mw|sfi|dp
+web_socket.connect().then(() => {
+  web_socket.runScript("SCRIPT", "TASK"); // SCRIPT: nse_cm|2885, mcx_fo|222900  TASK: mw|sfi|dp
 
-        setTimeout(function () {
-            web_socket.close()
-        }, 3000)
-    })
-
-web_socket.on('tick', receiveTick)
-
-
-function receiveTick(data) {
-    console.log("receiveTick:::::", data)
-}
-
- ########################### Socket Sample Code Ends Here ###########################
-
- ########################### Socket Sample Code Starts Here ###########################
-// New websocket
-
-let web_socket = new WebSocketClient({
-    clientcode: "CLIENT_CODE",
-    jwttoken: "jwt_token",
-    apikey: "smartapi_key",
-    feedtype: "order_feed",
+  setTimeout(() => {
+    web_socket.close();
+  }, 3000);
 });
 
-web_socket.connect()
-    .then(() => {
-        web_socket.fetchData("ACTION_TYPE", "FEED_TYPE");  // ACTION_TYPE: subscribe | unsubscribe FEED_TYPE: order_feed
-
-        setTimeout(function () {
-            web_socket.close()
-        }, 60000)
-    });
-
-web_socket.on('tick', receiveTick);
-
-
-function receiveTick(data) {
-    console.log("receiveTick:::::", data);
-}
-
- ########################### Socket Sample Code Ends Here ###########################
-
- // ########################### Socket V2 Sample Code Start Here ###########################
-let web_socket = new WebSocketV2({
-	jwttoken: 'JWT_TOKEN',
-	apikey: 'API_KEY',
-	clientcode: 'Client_code',
-	feedtype: 'FEED_TYPE',
+web_socket.on("tick", (data) => {
+  console.log("receiveTick:", data);
 });
- // for mode, action and exchangeTypes , can use values from constants file.
-web_socket.connect().then((res) => {
-	let json_req = {
-		correlationID: 'correlation_id',
-		action: 1,
-		mode : 1,
-		exchangeType: 1,
-		tokens: ["123"],
-	};
-
-	web_socket.fetchData(json_req);
-	web_socket.on('tick', receiveTick);
-
-	function receiveTick(data) {
-		console.log('receiveTick:::::', data);
-	}
-});
-
-// ########################### Socket V2 Sample Code End Here ###########################
 ```
-## Version 1.0.21
-- TLS Version Upgrade
-## IF Facing issue Https module not found error in smartApi, run the below command
-npm install https
 
-## Version 1.0.22
-- Added error logs using winston
-- It will create Error file if not created early , will capture error logs in the same file.
+```typescript
+// New websocket
+import { WebSocketClient } from "smartapi-javascript";
 
-## Version 1.0.23
-- Integrated EDIS anD Brokerage Calculator API
-- INtegrated Option Greeks,op Gainers/Losers, PCR and OI Buildup
+const web_socket = new WebSocketClient({
+  clientcode: "CLIENT_CODE",
+  jwttoken: "jwt_token",
+  apikey: "smartapi_key",
+  feedtype: "order_feed",
+});
+
+web_socket.connect().then(() => {
+  web_socket.fetchData("subscribe", "order_feed");
+
+  setTimeout(() => {
+    web_socket.close();
+  }, 60000);
+});
+
+web_socket.on("tick", (data) => {
+  console.log("receiveTick:", data);
+});
+```
+
+```typescript
+// WebSocket V2
+import { WebSocketV2 } from "smartapi-javascript";
+import { ACTION, MODE, EXCHANGES } from "smartapi-javascript";
+
+const web_socket = new WebSocketV2({
+  jwttoken: "JWT_TOKEN",
+  apikey: "API_KEY",
+  clientcode: "Client_code",
+  feedtype: "FEED_TYPE",
+});
+
+web_socket.connect().then(() => {
+  const json_req = {
+    correlationID: "correlation_id",
+    action: ACTION.Subscribe,
+    mode: MODE.LTP,
+    exchangeType: EXCHANGES.nse_cm,
+    tokens: ["123"],
+  };
+
+  web_socket.fetchData(json_req);
+  web_socket.on("tick", (data) => {
+    console.log("receiveTick:", data);
+  });
+});
+```
+
+## TypeScript Support
+
+This package now includes full TypeScript support with:
+
+- Type definitions for all classes and methods
+- Interfaces for all parameter objects
+- IntelliSense support in compatible IDEs
+- Compile-time type checking
+
+## Development
+
+1. Install dependencies: `npm install`
+2. Make changes to TypeScript files in `lib/` or `config/`
+3. Build the project: `npm run build`
+4. Test your changes: `npm test`
+
+## Migration Notes
+
+All JavaScript files have been converted to TypeScript:
+
+- `lib/*.js` → `lib/*.ts`
+- `config/*.js` → `config/*.ts`
+
+The compiled JavaScript output will be in the `dist/` directory after running `npm run build`.
+
+## Version History
+
+### Version 1.0.1
+
+- Full TypeScript migration
+- Added comprehensive type definitions
+- Improved type safety across all modules
+- Updated build process with TypeScript compiler
